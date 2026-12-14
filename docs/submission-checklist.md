@@ -3,6 +3,12 @@
 Use only in the final verification phase. Do not submit anything to
 Datheon without explicit authorization from the repository owner.
 
+## Environment reproduction
+
+- [ ] Fresh Conda env recreates from environment.yml: conda env create -f environment.yml
+- [ ] conda activate datheon-ml; imports and smoke checks pass
+- [ ] Jupyter kernel datheon-ml ("Python (Datheon ML)") registered and resolves to the env interpreter
+
 ## Repository
 
 - [ ] Repository is public and contains all implemented tasks.

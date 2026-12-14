@@ -5,6 +5,27 @@ Project: Datheon Machine Learning & Data Science Internship portfolio
 These instructions apply to every agent and contributor working in this
 repository. They override ad-hoc requests that conflict with them.
 
+## Environment (Conda)
+
+- Conda is the primary environment manager; Anaconda Navigator and JupyterLab
+  are the preferred interactive notebook tools.
+- **Current verified runtime:** the Anaconda `base` environment
+  (Python 3.14.6). Never modify, upgrade, install into, or remove packages
+  from `base`; it is used read-only for execution. Verified versions and
+  evidence: docs/environment.md.
+- **Target state:** a dedicated `datheon-ml` environment created from
+  `environment.yml` (conda-forge, CPU-only, pinned). Environment isolation is
+  a tracked improvement, not a blocker for implementation tasks.
+- XGBoost is intentionally absent; install it only when starting Task 3
+  and record it in environment.yml at that point.
+- Keep packages CPU-compatible; never install CUDA, PyTorch, TensorFlow, or
+  other unrelated deep-learning frameworks. Do not disable TLS verification.
+- Do not commit absolute local installation prefixes in environment.yml.
+- Forge (the AI engineering assistant) remains responsible for
+  implementation, testing, verification, and Git operations; the owner
+  drives interactive notebook work in Navigator/JupyterLab. Neither submits
+  the internship without explicit authorization (see Process below).
+
 ## Scope and requirements
 
 - Follow Datheon's official task requirements exactly as documented in

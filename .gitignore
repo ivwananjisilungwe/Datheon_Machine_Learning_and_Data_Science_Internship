@@ -60,3 +60,8 @@ raw/
 # OS files
 .DS_Store
 Thumbs.db
+# Local Conda environments created inside the repo (preferred: the named
+# datheon-ml env in the Anaconda installation, outside the repo)
+datheon-ml/
+.envs/
+*.conda.partial

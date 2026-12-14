@@ -6,6 +6,9 @@ on:
   pull_request:
     branches: [main]
 
+permissions:
+  contents: read
+
 jobs:
   check:
     runs-on: ubuntu-latest
@@ -13,21 +16,28 @@ jobs:
       - name: Check out repository
         uses: actions/checkout@v4
 
-      - name: Set up Python (from .python-version)
-        uses: actions/setup-python@v5
+      - name: Set up Conda (environment from environment.yml)
+        uses: conda-incubator/setup-miniconda@v3
         with:
-          python-version-file: ".python-version"
-          cache: pip
+          activate-environment: datheon-ml
+          environment-file: environment.yml
+          use-mamba: true
+          cache-environment: true
+          cache-environment-key: environment-${{ hashFiles('environment.yml') }}
 
-      - name: Install dependencies
+      - name: Show environment
+        shell: bash -l {0}
         run: |
-          python -m pip install --upgrade pip
-          pip install -r requirements.txt -r requirements-dev.txt
+          conda info --envs
+          python --version
+          conda list | grep -iE '^(numpy|pandas|scipy|scikit-learn|xgboost|imbalanced-learn|nltk|matplotlib|seaborn|ipykernel|nbconvert|pytest|ruff) ' || true
 
       - name: Lint with Ruff
+        shell: bash -l {0}
         run: ruff check .
 
       - name: Run tests (if any exist yet)
+        shell: bash -l {0}
         run: |
           if find . -name 'test_*.py' -not -path './.venv/*' | grep -q .; then
             pytest -q

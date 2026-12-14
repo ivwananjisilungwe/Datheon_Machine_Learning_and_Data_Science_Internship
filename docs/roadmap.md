@@ -2,12 +2,19 @@
 
 | Phase | Title | Outcome |
 |---|---|---|
-| DATHEON-MLDS-00 | Repository and Engineering Foundation | Public repo, structure, environment, CI, docs — this phase |
+| DATHEON-MLDS-00 | Repository and Engineering Foundation | Public repo, structure, Conda environment (datheon-ml via environment.yml), Anaconda Navigator/JupyterLab setup, CI, docs |
 | DATHEON-MLDS-01 | Multi-Class Classification | Task 01 notebook + src + tests, verified |
 | DATHEON-MLDS-02 | Housing Price Prediction | Task 02 notebook + src + tests, verified |
 | DATHEON-MLDS-03 | Customer Churn Prediction | Task 03 notebook + src + tests, verified |
 | DATHEON-MLDS-04 | NLP Sentiment Classification | Task 04 notebook + src + tests, verified |
 | DATHEON-MLDS-05 | Final Verification and Submission Preparation | Full re-run, audit, checklist sign-off |
+
+Environment note (DATHEON-MLDS-00-R02): the project uses Conda as the
+primary environment manager. The dedicated `datheon-ml` environment is
+defined by the exact specification in `environment.yml`; Anaconda
+Navigator + JupyterLab (kernel `datheon-ml`) are the preferred
+interactive notebook tools. The Conda `base` environment is never
+modified.
 
 ## Dates
 

@@ -68,8 +68,7 @@ Target completion: **10 January 2027**.
 ├── LICENSE                    # MIT (original source code)
 ├── .gitignore
 ├── .python-version
-├── requirements.txt           # runtime dependencies (pinned)
-├── requirements-dev.txt       # development dependencies (pinned)
+├── environment.yml            # pinned reproducible spec (conda-forge); target for env isolation
 ├── pyproject.toml             # project metadata + tool configuration
 ├── docs/
 │   ├── internship-requirements.md
@@ -92,7 +91,10 @@ committed).
 
 ## Technology stack
 
-- Python (see .python-version)
+- Python + Conda (Anaconda); Anaconda Navigator and JupyterLab are the
+  preferred interactive notebook tools. Currently verified on the Anaconda
+  `base` environment (Python 3.14.6); `environment.yml` is the pinned
+  reproducible specification for environment isolation.
 - NumPy, Pandas, SciPy
 - scikit-learn, XGBoost, imbalanced-learn
 - Matplotlib, Seaborn
@@ -100,50 +102,69 @@ committed).
 - JupyterLab / IPykernel (local kernel: datheon-ml)
 - Ruff, pytest (development)
 
-## Installation
+## Installation and environment
 
-Requirements: a local machine with Python (version in .python-version);
-16 GB RAM is sufficient; everything runs on CPU. No GPU packages are used.
+Requirements: Anaconda installed locally (currently ~/anaconda3).
+Everything runs on CPU; 16 GB RAM is sufficient. No GPU packages are used.
+
+**Current verified runtime:** notebooks execute in the existing Anaconda `base`
+environment (Python 3.14.6); nothing in that installation is modified. Exact
+verified package versions and smoke-test evidence are in
+[docs/environment.md](docs/environment.md).
 
 ```bash
 git clone https://github.com/ivwananjisilungwe/Datheon_Machine_Learning_and_Data_Science_Internship.git
 cd Datheon_Machine_Learning_and_Data_Science_Internship
-
-python3 -m venv .venv
-source .venv/bin/activate
-
-pip install --upgrade pip
-pip install -r requirements.txt -r requirements-dev.txt
 ```
 
-## Virtual environment activation
+**Target reproducible environment (environment isolation, in progress):**
+`environment.yml` pins the full CPU-only specification on conda-forge. Once a
+dedicated environment can be created on a reliable connection:
 
 ```bash
-source .venv/bin/activate        # Linux/macOS
-# .venv\Scripts\activate         # Windows
+conda env create -f environment.yml
+conda activate datheon-ml
+```
+
+Environment isolation and XGBoost (needed only for Task 3) are tracked as
+outstanding items, not blockers for Task 1.
+
+## Environment activation
+
+```bash
+conda activate base            # current verified environment
+# conda activate datheon-ml    # once environment isolation is completed
 ```
 
 ## JupyterLab execution
 
-Register the environment as a Jupyter kernel named datheon-ml (once):
+### Via Anaconda Navigator
+
+1. Open **Anaconda Navigator**.
+2. Select the **base** environment (temporarily; `datheon-ml` once isolated).
+3. Click **Launch** under JupyterLab.
+4. In JupyterLab's file browser, navigate to this repository folder.
+5. Open a notebook and select the Python 3 kernel of the active environment.
+6. Run cells with Shift+Enter as usual.
+
+### Via terminal (from the repository root)
 
 ```bash
-python -m ipykernel install --user --name datheon-ml --display-name "Python (datheon-ml)"
-```
-
-Then start JupyterLab and select the **datheon-ml** kernel in each notebook:
-
-```bash
-source .venv/bin/activate
+conda activate base
 jupyter lab
 ```
+
+Then open the repository folder in JupyterLab and select the Python 3 kernel
+of the active environment.
 
 ## Reproducibility principles
 
 - Fixed random seeds (RANDOM_STATE = 42) in every experiment.
 - Preprocessing fitted on training data only; the held-out test set is
   never used for fitting, oversampling, or hyperparameter selection.
-- Dependencies pinned in requirements.txt / requirements-dev.txt.
+- The exact, verified Conda environment (package versions and builds,
+  linux-64) is recorded in `environment.yml`; recreate it anywhere with
+  `conda env create -f environment.yml`.
 - Notebooks committed only with real, executed outputs — no fabricated
   metrics, plots, or results.
 - Datasets are downloaded locally from the documented sources and are not
