@@ -46,7 +46,7 @@
         "support": 10
       }
     },
-    "predict_seconds": 0.0013059230004728306
+    "predict_seconds": 0.0004167060014879098
   },
   "Logistic Regression": {
     "model": "Logistic Regression",
@@ -95,7 +95,7 @@
         "support": 10
       }
     },
-    "predict_seconds": 0.004353751000962802
+    "predict_seconds": 0.0013980209987494163
   },
   "Decision Tree": {
     "model": "Decision Tree",
@@ -144,6 +144,6 @@
         "support": 10
       }
     },
-    "predict_seconds": 0.0033813330010161735
+    "predict_seconds": 0.0009934209992934484
   }
 }
