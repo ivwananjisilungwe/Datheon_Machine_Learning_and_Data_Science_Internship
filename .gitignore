@@ -65,3 +65,8 @@ Thumbs.db
 datheon-ml/
 .envs/
 *.conda.partial
+
+# Keep small result tables/figures tracked (datasets stay ignored)
+!task-*/results/*.csv
+!task-*/results/*.json
+!task-*/results/*.png

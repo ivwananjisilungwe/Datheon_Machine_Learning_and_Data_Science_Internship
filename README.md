@@ -40,14 +40,16 @@ Target completion: **10 January 2027**.
 
 | Task | Project | Status |
 |---|---|---|
-| 01 | Multi-Class Classification | Not Started |
+| 01 | Multi-Class Classification | **Implemented and verified** |
 | 02 | Housing Price Prediction | Not Started |
 | 03 | Customer Churn Prediction | Not Started |
 | 04 | NLP Sentiment Classification | Not Started |
 
-1. **Multi-Class Benchmark Classification Pipeline (Iris / Wine)** —
-   StandardScaler, 80/20 split, Logistic Regression vs Decision Tree,
-   classification reports and confusion-matrix heatmaps.
+1. **Multi-Class Benchmark Classification Pipeline (Iris) — implemented.**
+   StandardScaler, stratified 80/20 split, Logistic Regression vs Decision
+   Tree vs baseline, classification reports, confusion matrices and decision
+   boundaries. Held-out accuracy 0.933 (LogReg) / 0.967 (tree) against a 0.333
+   baseline; see [task-01-classification/README.md](task-01-classification/README.md).
 2. **Real Estate Housing Price Prediction (Ridge & Lasso Regression)** —
    California Housing, interaction features, multicollinearity analysis,
    OLS vs Ridge vs Lasso tuned with GridSearchCV.
