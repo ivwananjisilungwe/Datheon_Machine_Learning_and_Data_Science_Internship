@@ -36,6 +36,16 @@ jobs:
         shell: bash -l {0}
         run: ruff check .
 
+      - name: Execute Task 01 notebook (fresh kernel, CPU, no downloads)
+        shell: bash -l {0}
+        env:
+          MPLBACKEND: Agg
+        run: |
+          jupyter nbconvert --to notebook --execute \
+            --output /tmp/executed-classification.ipynb \
+            --ExecutePreprocessor.timeout=900 \
+            task-01-classification/notebooks/classification.ipynb
+
       - name: Run tests (if any exist yet)
         shell: bash -l {0}
         run: |

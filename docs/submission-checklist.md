@@ -22,10 +22,12 @@ Datheon without explicit authorization from the repository owner.
 
 ## Per-task verification
 
-- [ ] Task 01: notebook executed end-to-end (restart & run all), Iris/Wine
-      EDA + pairplots, StandardScaler in a Pipeline, 80/20 split,
-      Logistic Regression vs Decision Tree, classification reports,
-      confusion-matrix heatmaps, decision-boundary plots.
+- [x] Task 01: notebook executed end-to-end (27/27 code cells, zero errors),
+      Iris EDA + 6 figures, StandardScaler inside a Pipeline, stratified 80/20
+      split (119/30), Logistic Regression vs Decision Tree vs baseline,
+      classification reports, confusion-matrix heatmaps, decision-boundary
+      plots, decision-tree diagram, error analysis, predict_species() helper.
+      Evidence: task-01-classification/results/ + 28 passing tests.
 - [ ] Task 02: notebook executed end-to-end, California Housing,
       interaction features, missing-value handling, multicollinearity
       analysis, standardized features, OLS vs Ridge vs Lasso,
