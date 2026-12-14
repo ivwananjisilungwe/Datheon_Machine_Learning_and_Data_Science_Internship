@@ -1,0 +1,55 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "datheon-mlds-internship"
+version = "0.1.0"
+description = "Machine Learning and Data Science internship portfolio: classification, regression, ensemble learning, and NLP (Datheon)."
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+license = { text = "MIT" }
+authors = [
+    { name = "Ivwananji Silungwe" },
+]
+dependencies = [
+    "numpy",
+    "pandas",
+    "scipy",
+    "scikit-learn",
+    "matplotlib",
+    "seaborn",
+    "xgboost",
+    "imbalanced-learn",
+    "nltk",
+    "joblib",
+]
+
+[project.optional-dependencies]
+dev = [
+    "jupyterlab",
+    "ipykernel",
+    "nbconvert",
+    "pytest",
+    "ruff",
+]
+
+[tool.setuptools]
+packages = []
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+src = ["task-01-classification/src", "task-02-regression/src", "task-03-customer-churn/src", "task-04-sentiment-analysis/src"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.pytest.ini_options]
+testpaths = [
+    "task-01-classification/tests",
+    "task-02-regression/tests",
+    "task-03-customer-churn/tests",
+    "task-04-sentiment-analysis/tests",
+]
+addopts = "-q"

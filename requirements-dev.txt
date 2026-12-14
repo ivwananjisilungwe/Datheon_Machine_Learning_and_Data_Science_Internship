@@ -1,0 +1,7 @@
+# Development dependencies — pinned versions recorded after venv verification (DATHEON-MLDS-00).
+-r requirements.txt
+jupyterlab
+ipykernel
+nbconvert
+pytest
+ruff

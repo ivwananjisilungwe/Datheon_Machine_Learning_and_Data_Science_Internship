@@ -1,0 +1,62 @@
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Python caches
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Jupyter checkpoints
+.ipynb_checkpoints/
+
+# Environment variables and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+credentials*.json
+token*.json
+secrets*
+
+# Datasets: downloaded locally, never redistributed from this repo
+# (keep the documentation file tracked)
+datasets/*.csv
+datasets/**/*.csv
+datasets/*.tsv
+datasets/*.parquet
+datasets/*.xlsx
+datasets/*.zip
+*.csv
+!datasets/README.md
+data/
+raw/
+
+# Large generated model artifacts
+*.pkl
+*.joblib
+*.model
+*.h5
+*.onnx
+
+# Temporary files
+*.tmp
+*.log
+*.bak
+.cache/
+
+# IDE-specific files
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# OS files
+.DS_Store
+Thumbs.db
