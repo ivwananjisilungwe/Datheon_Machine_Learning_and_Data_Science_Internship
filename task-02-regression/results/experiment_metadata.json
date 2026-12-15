@@ -1,0 +1,156 @@
+{
+  "task": "DATHEON-MLDS-02",
+  "dataset": {
+    "source": "Datheon task starter file datasets/housing.csv (StatLib California Housing, Pace & Barry 1997)",
+    "rows": 20640,
+    "columns": 10,
+    "target": "median_house_value",
+    "target_units": "USD as recorded in the file (not inflation-adjusted)",
+    "sha256": "8a3727f4cf54ac1a327f69b1d5b4db54c5834ea81c6e4efc0d163300022a685e",
+    "missing_total": 207,
+    "duplicate_rows": 0,
+    "target_fraction_at_max": 0.04675387596899225
+  },
+  "split": {
+    "test_size": 0.2,
+    "random_state": 42,
+    "train_rows": 16512,
+    "test_rows": 4128,
+    "stratified": false
+  },
+  "features": {
+    "numeric": [
+      "longitude",
+      "latitude",
+      "housing_median_age",
+      "total_rooms",
+      "total_bedrooms",
+      "population",
+      "households",
+      "median_income"
+    ],
+    "categorical": [
+      "ocean_proximity"
+    ],
+    "engineered": [
+      "rooms_per_household",
+      "bedrooms_ratio",
+      "population_per_household",
+      "income_x_age",
+      "income_x_rooms"
+    ],
+    "transformed_count": 18
+  },
+  "selection": {
+    "scoring": "neg_root_mean_squared_error",
+    "cv_folds": 5,
+    "ridge_alpha": 10.0,
+    "lasso_alpha": 0.001,
+    "ridge_grid": [
+      0.001,
+      0.01,
+      0.1,
+      1.0,
+      10.0,
+      100.0,
+      1000.0
+    ],
+    "lasso_grid": [
+      0.0001,
+      0.001,
+      0.01,
+      0.1,
+      1.0
+    ],
+    "lasso_target_scaled": true,
+    "lasso_converged": true
+  },
+  "multicollinearity": {
+    "max_correlation": 0.9797282708045709,
+    "max_vif": 36.34217702354268,
+    "condition_number": 14.199535209361366
+  },
+  "test_metrics": {
+    "DummyRegressor": {
+      "n_test": 4128,
+      "mse": 13106960720.039366,
+      "rmse": 114485.63543099792,
+      "mae": 90606.8549000715,
+      "r2": -0.00021908714592466794
+    },
+    "OLS": {
+      "n_test": 4128,
+      "mse": 4739634252.1723385,
+      "rmse": 68845.0016498826,
+      "mae": 49458.66549830982,
+      "r2": 0.6383087775745516
+    },
+    "Ridge": {
+      "n_test": 4128,
+      "mse": 4746922900.588835,
+      "rmse": 68897.91651849012,
+      "mae": 49469.140053803676,
+      "r2": 0.6377525658469518
+    },
+    "Lasso": {
+      "n_test": 4128,
+      "mse": 4753073716.549499,
+      "rmse": 68942.5392377558,
+      "mae": 49415.86887333392,
+      "r2": 0.6372831844505484
+    }
+  },
+  "cross_validation": {
+    "DummyRegressor": {
+      "cv_rmse_mean": 115617.18526507851,
+      "cv_rmse_std": 1216.2799647628037,
+      "cv_mae_mean": 91391.47454512728,
+      "cv_mae_std": 1008.2428976131008,
+      "cv_r2_mean": -0.00021537376071170122,
+      "cv_r2_std": 0.00021332632634100078
+    },
+    "OLS": {
+      "cv_rmse_mean": 67675.27970085414,
+      "cv_rmse_std": 1467.32824020767,
+      "cv_mae_mean": 48673.68445480002,
+      "cv_mae_std": 995.5500357343021,
+      "cv_r2_mean": 0.6570803801736835,
+      "cv_r2_std": 0.015329426969401604
+    },
+    "Ridge": {
+      "cv_rmse_mean": 67664.2375718313,
+      "cv_rmse_std": 1456.7667441524325,
+      "cv_mae_mean": 48651.629980030935,
+      "cv_mae_std": 978.8119342617601,
+      "cv_r2_mean": 0.6571854408709793,
+      "cv_r2_std": 0.015434989884593527
+    },
+    "Lasso": {
+      "cv_rmse_mean": 67661.13918197897,
+      "cv_rmse_std": 1434.4329007461836,
+      "cv_mae_mean": 48628.12760229645,
+      "cv_mae_std": 977.076979873382,
+      "cv_r2_mean": 0.6572236352623891,
+      "cv_r2_std": 0.015173564899173276
+    }
+  },
+  "lasso_sparsity": {
+    "n_coefficients": 18,
+    "n_zero": 2,
+    "fraction_zero": 0.1111111111111111
+  },
+  "environment": {
+    "python": "3.14.6",
+    "executable": "/home/ivwananji-silungwe/anaconda3/bin/python",
+    "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.43",
+    "numpy": "2.4.6",
+    "pandas": "3.0.3",
+    "scikit_learn": "1.9.0",
+    "matplotlib": "3.11.0",
+    "seaborn": "0.13.2",
+    "random_state": 42,
+    "test_size": 0.2,
+    "cv_folds": 5,
+    "n_jobs": 2
+  }
+}
