@@ -9,6 +9,9 @@ classification, regression, ensemble learning, and natural language
 processing — completed as part of the Datheon Machine Learning & Data
 Science Internship.
 
+**Live demonstration:** https://datheon-ml-studio-ivwananji2004-7978s-projects.vercel.app
+(source in [demo/](demo/); hosted on Vercel's free tier - K0 additional expenditure)
+
 > This repository is a learning portfolio. It does not claim internship
 > completion, certification, achieved model performance, or endorsement by
 > Datheon. Each task is documented honestly, including limitations and
