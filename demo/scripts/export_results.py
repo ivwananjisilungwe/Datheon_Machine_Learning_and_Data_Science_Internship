@@ -14,7 +14,7 @@ from __future__ import annotations
 
 import json
 import sys
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 
 import numpy as np
@@ -24,7 +24,7 @@ REPO = Path(__file__).resolve().parents[2]
 OUT = REPO / "demo" / "data"
 OUT.mkdir(parents=True, exist_ok=True)
 
-manifest: dict = {"generated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+manifest: dict = {"generated_at": datetime.now(UTC).isoformat(timespec="seconds"),
                   "tasks": {}}
 
 
@@ -103,7 +103,7 @@ def export_task01() -> None:
     write("task01_inference.json", {
         "features": list(clf.FEATURE_NAMES),
         "classes": list(clf.TARGET_NAMES),
-        "model": "LogisticRegression(C=%.4g) + StandardScaler" % search.best_params_["clf__C"],
+        "model": f"LogisticRegression(C={search.best_params_['clf__C']:.4g}) + StandardScaler",
         "scaler_mean": scaler.mean_.tolist(),
         "scaler_scale": scaler.scale_.tolist(),
         "coef": clf_model.coef_.tolist(),
@@ -150,7 +150,9 @@ def export_task02() -> None:
     truth = y_test.head(8)
 
     def as_json(value):
-        return float(value) if isinstance(value, (int, float, np.integer, np.floating)) else str(value)
+        if isinstance(value, (int, float, np.integer, np.floating)):
+            return float(value)
+        return str(value)
 
     write("task02_examples.json", {
         "note": "precomputed by the trained Python pipelines",
@@ -183,7 +185,8 @@ def export_task03() -> None:
                      for k, _ in r.items()})
     importance = {}
     for path in sorted((REPO / task / "results").glob("feature_importance_*.csv")):
-        importance[path.stem.replace("feature_importance_", "")] = pd.read_csv(path).to_dict("records")
+        name = path.stem.replace("feature_importance_", "")
+        importance[name] = pd.read_csv(path).to_dict("records")
     write("task03_metrics.json", {"models": rows, "selected": metadata["selection"],
                                   "test_metrics": metadata["test_metrics"],
                                   "target_met": metadata.get("target_met"),
@@ -210,8 +213,6 @@ def export_task04() -> None:
 
     sys.path.insert(0, str(REPO / task / "src"))
     import sentiment  # noqa: E402
-    from sklearn.linear_model import LogisticRegression as LR  # noqa: F401
-    from sklearn.naive_bayes import MultinomialNB as NB  # noqa: F401
 
     corpus = sentiment.load_corpus()
     X_train, X_test, y_train, y_test = sentiment.split_corpus(corpus)
