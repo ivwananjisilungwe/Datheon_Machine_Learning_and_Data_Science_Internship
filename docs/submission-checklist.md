@@ -28,11 +28,13 @@ Datheon without explicit authorization from the repository owner.
       classification reports, confusion-matrix heatmaps, decision-boundary
       plots, decision-tree diagram, error analysis, predict_species() helper.
       Evidence: task-01-classification/results/ + 28 passing tests.
-- [ ] Task 02: notebook executed end-to-end, California Housing,
-      interaction features, missing-value handling, multicollinearity
-      analysis, standardized features, OLS vs Ridge vs Lasso,
-      GridSearchCV tuning on training data only, RMSE/MAE/R²,
-      predicted-vs-actual and residual plots.
+- [x] Task 02: notebook executed end-to-end (34/34 cells, zero errors),
+      California Housing (20,640 x 10, 207 missing, categorical
+      `ocean_proximity`), 5 interaction/ratio features (measured CV gain),
+      median imputation, multicollinearity analysis (VIF, condition number),
+      standardised features, OLS vs Ridge vs Lasso, GridSearchCV tuning on
+      training data only, RMSE/MAE/R2, predicted-vs-actual and residual plots.
+      Evidence: task-02-regression/results/ + 59 passing tests.
 - [ ] Task 03: notebook executed end-to-end, Telco churn, TotalCharges
       numeric conversion, OneHotEncoder in a Pipeline, SMOTE/class
       weighting inside training folds only, Random Forest vs XGBoost,
