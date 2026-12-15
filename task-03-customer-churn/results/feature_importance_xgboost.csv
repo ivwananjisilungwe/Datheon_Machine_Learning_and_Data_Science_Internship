@@ -1,0 +1,11 @@
+feature,importance
+Contract_Month-to-month,0.37925526
+InternetService_Fiber optic,0.11660364
+OnlineSecurity_No,0.09356059
+TechSupport_No,0.039387755
+InternetService_DSL,0.033641305
+PaymentMethod_Electronic check,0.027072797
+Contract_Two year,0.024016934
+StreamingMovies_Yes,0.02219329
+InternetService_No,0.019964721
+Contract_One year,0.018604033

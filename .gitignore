@@ -70,3 +70,7 @@ datheon-ml/
 !task-*/results/*.csv
 !task-*/results/*.json
 !task-*/results/*.png
+
+# Demo site data: exported experiment results are part of the site source
+!demo/data/
+!demo/data/*.json

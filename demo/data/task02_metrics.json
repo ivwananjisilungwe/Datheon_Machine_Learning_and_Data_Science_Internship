@@ -1,0 +1,95 @@
+{
+ "models": [
+  {
+   "model": "OLS",
+   "rmse": 68845.00165,
+   "mae": 49458.665498,
+   "r2": 0.638309,
+   "mse": 4739634252.172338,
+   "cv_rmse_mean": 67675.279701,
+   "cv_rmse_std": 1467.32824,
+   "cv_mae_mean": 48673.684455,
+   "cv_r2_mean": 0.65708
+  },
+  {
+   "model": "Ridge",
+   "rmse": 68897.916518,
+   "mae": 49469.140054,
+   "r2": 0.637753,
+   "mse": 4746922900.588835,
+   "cv_rmse_mean": 67664.237572,
+   "cv_rmse_std": 1456.766744,
+   "cv_mae_mean": 48651.62998,
+   "cv_r2_mean": 0.657185
+  },
+  {
+   "model": "Lasso",
+   "rmse": 68942.539238,
+   "mae": 49415.868873,
+   "r2": 0.637283,
+   "mse": 4753073716.549499,
+   "cv_rmse_mean": 67661.139182,
+   "cv_rmse_std": 1434.432901,
+   "cv_mae_mean": 48628.127602,
+   "cv_r2_mean": 0.657224
+  },
+  {
+   "model": "DummyRegressor",
+   "rmse": 114485.635431,
+   "mae": 90606.8549,
+   "r2": -0.000219,
+   "mse": 13106960720.039366,
+   "cv_rmse_mean": 115617.185265,
+   "cv_rmse_std": 1216.279965,
+   "cv_mae_mean": 91391.474545,
+   "cv_r2_mean": -0.000215
+  }
+ ],
+ "selected": {
+  "scoring": "neg_root_mean_squared_error",
+  "cv_folds": 5,
+  "ridge_alpha": 10.0,
+  "lasso_alpha": 0.001,
+  "ridge_grid": [
+   0.001,
+   0.01,
+   0.1,
+   1.0,
+   10.0,
+   100.0,
+   1000.0
+  ],
+  "lasso_grid": [
+   0.0001,
+   0.001,
+   0.01,
+   0.1,
+   1.0
+  ],
+  "lasso_target_scaled": true,
+  "lasso_converged": true
+ },
+ "split": {
+  "test_size": 0.2,
+  "random_state": 42,
+  "train_rows": 16512,
+  "test_rows": 4128,
+  "stratified": false
+ },
+ "dataset": {
+  "source": "Datheon task starter file datasets/housing.csv (StatLib California Housing, Pace & Barry 1997)",
+  "rows": 20640,
+  "columns": 10,
+  "target": "median_house_value",
+  "target_units": "USD as recorded in the file (not inflation-adjusted)",
+  "sha256": "8a3727f4cf54ac1a327f69b1d5b4db54c5834ea81c6e4efc0d163300022a685e",
+  "missing_total": 207,
+  "duplicate_rows": 0,
+  "target_fraction_at_max": 0.04675387596899225
+ },
+ "multicollinearity": {
+  "max_correlation": 0.9797282708045709,
+  "max_vif": 36.34217702354268,
+  "condition_number": 14.199535209361366
+ }
+}

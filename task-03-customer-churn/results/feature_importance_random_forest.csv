@@ -1,0 +1,11 @@
+feature,importance
+Contract_Month-to-month,0.13289158254722302
+tenure,0.1209889506722606
+TotalCharges,0.10179048340789641
+Contract_Two year,0.06738517582590543
+MonthlyCharges,0.06559420031576067
+OnlineSecurity_No,0.06249139754094575
+TechSupport_No,0.05296931797611673
+InternetService_Fiber optic,0.04931413409293699
+PaymentMethod_Electronic check,0.03627084617882705
+InternetService_DSL,0.020398067637708073

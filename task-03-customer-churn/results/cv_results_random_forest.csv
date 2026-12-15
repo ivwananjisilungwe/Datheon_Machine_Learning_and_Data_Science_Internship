@@ -1,0 +1,5 @@
+params,mean_test_score,std_test_score
+"{'model__max_depth': 10, 'model__min_samples_leaf': 4}",0.8457301041695178,0.009290591227192896
+"{'model__max_depth': None, 'model__min_samples_leaf': 4}",0.8436376565626158,0.008803005188322608
+"{'model__max_depth': 10, 'model__min_samples_leaf': 1}",0.843167882997202,0.008307600616338067
+"{'model__max_depth': None, 'model__min_samples_leaf': 1}",0.8230517724048901,0.010958020586353168

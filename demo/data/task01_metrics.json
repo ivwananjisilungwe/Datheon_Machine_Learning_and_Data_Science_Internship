@@ -1,0 +1,87 @@
+{
+ "models": [
+  {
+   "model": "Decision Tree",
+   "accuracy": 0.966667,
+   "macro_precision": 0.969697,
+   "macro_recall": 0.966667,
+   "macro_f1": 0.966583,
+   "weighted_precision": 0.969697,
+   "weighted_recall": 0.966667,
+   "weighted_f1": 0.966583,
+   "cv_accuracy_mean": 0.94058,
+   "cv_accuracy_std": 0.044218,
+   "cv_macro_f1_mean": 0.937629,
+   "cv_macro_f1_std": 0.048619
+  },
+  {
+   "model": "Logistic Regression",
+   "accuracy": 0.933333,
+   "macro_precision": 0.933333,
+   "macro_recall": 0.933333,
+   "macro_f1": 0.933333,
+   "weighted_precision": 0.933333,
+   "weighted_recall": 0.933333,
+   "weighted_f1": 0.933333,
+   "cv_accuracy_mean": 0.96558,
+   "cv_accuracy_std": 0.050647,
+   "cv_macro_f1_mean": 0.962926,
+   "cv_macro_f1_std": 0.055644
+  },
+  {
+   "model": "DummyClassifier",
+   "accuracy": 0.333333,
+   "macro_precision": 0.111111,
+   "macro_recall": 0.333333,
+   "macro_f1": 0.166667,
+   "weighted_precision": 0.111111,
+   "weighted_recall": 0.333333,
+   "weighted_f1": 0.166667,
+   "cv_accuracy_mean": null,
+   "cv_accuracy_std": null,
+   "cv_macro_f1_mean": null,
+   "cv_macro_f1_std": null
+  }
+ ],
+ "selected": {
+  "logistic_regression": {
+   "selected_C": 1.0,
+   "cv_macro_f1": 0.9629258529568128
+  },
+  "decision_tree": {
+   "selected_params": {
+    "max_depth": 3,
+    "min_samples_leaf": 4
+   },
+   "cv_macro_f1": 0.9376286229537005
+  },
+  "cv_folds": 5,
+  "scoring": "f1_macro"
+ },
+ "split": {
+  "test_size": 0.2,
+  "random_state": 42,
+  "stratified": true,
+  "train_rows": 119,
+  "test_rows": 30
+ },
+ "dataset": {
+  "name": "Iris",
+  "source": "sklearn.datasets.load_iris (bundled copy of Fisher 1936 / UCI)",
+  "raw_rows": 150,
+  "rows_after_deduplication": 149,
+  "duplicates_removed": 1,
+  "n_features": 4,
+  "feature_names": [
+   "sepal_length",
+   "sepal_width",
+   "petal_length",
+   "petal_width"
+  ],
+  "target_names": [
+   "setosa",
+   "versicolor",
+   "virginica"
+  ]
+ }
+}

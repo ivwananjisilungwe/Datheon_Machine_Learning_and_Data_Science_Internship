@@ -1,0 +1,236 @@
+{
+ "models": [
+  {
+   "model": "LogisticRegression",
+   "accuracy": 0.8725,
+   "precision": 0.856459,
+   "recall": 0.895,
+   "f1": 0.875306,
+   "roc_auc": 0.9518
+  },
+  {
+   "model": "MultinomialNB",
+   "accuracy": 0.84,
+   "precision": 0.850515,
+   "recall": 0.825,
+   "f1": 0.837563,
+   "roc_auc": 0.924725
+  }
+ ],
+ "corpus": {
+  "source": "NLTK movie_reviews (Pang & Lee 2004), 2,000 documents",
+  "documents": 2000,
+  "classes": [
+   "negative",
+   "positive"
+  ]
+ },
+ "split": {
+  "test_size": 0.2,
+  "random_state": 42,
+  "stratified": true,
+  "train_rows": 1600,
+  "test_rows": 400
+ },
+ "selected": {
+  "multinomial_nb": {
+   "alpha": 1.0
+  },
+  "logistic_regression": {
+   "C": 10.0
+  },
+  "scoring": "roc_auc"
+ },
+ "examples": [
+  {
+   "review": "This is the best film I have seen all year, absolutely wonderful",
+   "preprocessed": "best film seen year absolutely wonderful",
+   "logistic": {
+    "label": "positive",
+    "probabilities": {
+     "negative": 0.06953851182315396,
+     "positive": 0.930461488176846
+    }
+   },
+   "naive_bayes": {
+    "label": "positive",
+    "probabilities": {
+     "negative": 0.30558646472036616,
+     "positive": 0.6944135352796335
+    }
+   }
+  },
+  {
+   "review": "Terrible acting and a boring plot, I want my money back",
+   "preprocessed": "terrible acting boring plot want money back",
+   "logistic": {
+    "label": "negative",
+    "probabilities": {
+     "negative": 0.9948241391977654,
+     "positive": 0.0051758608022346156
+    }
+   },
+   "naive_bayes": {
+    "label": "negative",
+    "probabilities": {
+     "negative": 0.7956640549602362,
+     "positive": 0.20433594503976302
+    }
+   }
+  },
+  {
+   "review": "Not bad at all, actually quite enjoyable",
+   "preprocessed": "not bad actually quite enjoyable",
+   "logistic": {
+    "label": "negative",
+    "probabilities": {
+     "negative": 0.7586696713590269,
+     "positive": 0.24133032864097312
+    }
+   },
+   "naive_bayes": {
+    "label": "negative",
+    "probabilities": {
+     "negative": 0.5959409550230833,
+     "positive": 0.40405904497691736
+    }
+   }
+  },
+  {
+   "review": "The movie was not good and I regret watching it",
+   "preprocessed": "movie not good regret watching",
+   "logistic": {
+    "label": "negative",
+    "probabilities": {
+     "negative": 0.7438494717063583,
+     "positive": 0.2561505282936417
+    }
+   },
+   "naive_bayes": {
+    "label": "negative",
+    "probabilities": {
+     "negative": 0.5954243604327252,
+     "positive": 0.40457563956727427
+    }
+   }
+  },
+  {
+   "review": "A masterpiece of storytelling with incredible performances",
+   "preprocessed": "masterpiece storytelling incredible performances",
+   "logistic": {
+    "label": "positive",
+    "probabilities": {
+     "negative": 0.1480088428119315,
+     "positive": 0.8519911571880685
+    }
+   },
+   "naive_bayes": {
+    "label": "positive",
+    "probabilities": {
+     "negative": 0.2902144607884486,
+     "positive": 0.7097855392115526
+    }
+   }
+  },
+  {
+   "review": "Waste of time, the script was awful and the ending made no sense",
+   "preprocessed": "waste time script awful ending made no sense",
+   "logistic": {
+    "label": "negative",
+    "probabilities": {
+     "negative": 0.9939570742581236,
+     "positive": 0.006042925741876416
+    }
+   },
+   "naive_bayes": {
+    "label": "negative",
+    "probabilities": {
+     "negative": 0.8710421002535007,
+     "positive": 0.1289578997464999
+    }
+   }
+  }
+ ],
+ "top_terms": [
+  {
+   "term": "hilarious",
+   "coefficient": 3.75893
+  },
+  {
+   "term": "overall",
+   "coefficient": 3.64058
+  },
+  {
+   "term": "great",
+   "coefficient": 3.61478
+  },
+  {
+   "term": "well",
+   "coefficient": 3.4769
+  },
+  {
+   "term": "excellent",
+   "coefficient": 3.3963
+  },
+  {
+   "term": "perfect",
+   "coefficient": 3.24111
+  },
+  {
+   "term": "memorable",
+   "coefficient": 3.21065
+  },
+  {
+   "term": "terrific",
+   "coefficient": 3.16337
+  },
+  {
+   "term": "one best",
+   "coefficient": 3.14424
+  },
+  {
+   "term": "job",
+   "coefficient": 3.12751
+  },
+  {
+   "term": "bad",
+   "coefficient": -6.84108
+  },
+  {
+   "term": "worst",
+   "coefficient": -4.86897
+  },
+  {
+   "term": "nothing",
+   "coefficient": -4.66078
+  },
+  {
+   "term": "boring",
+   "coefficient": -4.21666
+  },
+  {
+   "term": "supposed",
+   "coefficient": -4.04644
+  },
+  {
+   "term": "ridiculous",
+   "coefficient": -3.84772
+  },
+  {
+   "term": "unfortunately",
+   "coefficient": -3.64318
+  },
+  {
+   "term": "mess",
+   "coefficient": -3.63471
+  },
+  {
+   "term": "plot",
+   "coefficient": -3.63176
+  },
+  {
+   "term": "awful",
+   "coefficient": -3.52284
+  }
+ ]
+}

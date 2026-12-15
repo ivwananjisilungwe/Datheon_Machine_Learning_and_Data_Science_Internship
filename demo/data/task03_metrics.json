@@ -1,0 +1,185 @@
+{
+ "models": [
+  {
+   "model": "XGBoost",
+   "roc_auc": 0.842562,
+   "pr_auc": 0.663255,
+   "accuracy": 0.801278,
+   "precision": 0.657718,
+   "recall": 0.524064,
+   "f1": 0.583333,
+   "cv_roc_auc_mean": 0.844506,
+   "cv_roc_auc_std": 0.011576,
+   "cv_f1_mean": 0.58442,
+   "cv_accuracy_mean": 0.801565
+  },
+  {
+   "model": "Random Forest",
+   "roc_auc": 0.841718,
+   "pr_auc": 0.65506,
+   "accuracy": 0.753726,
+   "precision": 0.524412,
+   "recall": 0.775401,
+   "f1": 0.625674,
+   "cv_roc_auc_mean": 0.84573,
+   "cv_roc_auc_std": 0.009291,
+   "cv_f1_mean": 0.632862,
+   "cv_accuracy_mean": 0.761983
+  }
+ ],
+ "selected": {
+  "scoring": "roc_auc",
+  "cv_folds": 5,
+  "random_forest": {
+   "max_depth": 10,
+   "min_samples_leaf": 4
+  },
+  "xgboost": {
+   "learning_rate": 0.05,
+   "max_depth": 3
+  }
+ },
+ "test_metrics": {
+  "Random Forest": {
+   "n_test": 1409,
+   "accuracy": 0.7537260468417317,
+   "precision": 0.5244122965641953,
+   "recall": 0.7754010695187166,
+   "f1": 0.6256742179072277,
+   "roc_auc": 0.8417176883928802,
+   "pr_auc": 0.6550595282296063,
+   "confusion_matrix": [
+    [
+     772,
+     263
+    ],
+    [
+     84,
+     290
+    ]
+   ]
+  },
+  "XGBoost": {
+   "n_test": 1409,
+   "accuracy": 0.801277501774308,
+   "precision": 0.6577181208053692,
+   "recall": 0.5240641711229946,
+   "f1": 0.5833333333333334,
+   "roc_auc": 0.8425624531762639,
+   "pr_auc": 0.6632548186736243,
+   "confusion_matrix": [
+    [
+     933,
+     102
+    ],
+    [
+     178,
+     196
+    ]
+   ]
+  }
+ },
+ "target_met": {
+  "Random Forest": true,
+  "XGBoost": true
+ },
+ "dataset": {
+  "name": "Telco Customer Churn",
+  "rows": 7043,
+  "churn_rate": 0.2653698707936959,
+  "total_charges_coerced_nan": 11
+ },
+ "split": {
+  "test_size": 0.2,
+  "random_state": 42,
+  "stratified": true,
+  "train_rows": 5634,
+  "test_rows": 1409
+ },
+ "feature_importance": {
+  "random_forest": [
+   {
+    "feature": "Contract_Month-to-month",
+    "importance": 0.132891582547223
+   },
+   {
+    "feature": "tenure",
+    "importance": 0.1209889506722606
+   },
+   {
+    "feature": "TotalCharges",
+    "importance": 0.1017904834078964
+   },
+   {
+    "feature": "Contract_Two year",
+    "importance": 0.0673851758259054
+   },
+   {
+    "feature": "MonthlyCharges",
+    "importance": 0.0655942003157606
+   },
+   {
+    "feature": "OnlineSecurity_No",
+    "importance": 0.0624913975409457
+   },
+   {
+    "feature": "TechSupport_No",
+    "importance": 0.0529693179761167
+   },
+   {
+    "feature": "InternetService_Fiber optic",
+    "importance": 0.0493141340929369
+   },
+   {
+    "feature": "PaymentMethod_Electronic check",
+    "importance": 0.036270846178827
+   },
+   {
+    "feature": "InternetService_DSL",
+    "importance": 0.020398067637708
+   }
+  ],
+  "xgboost": [
+   {
+    "feature": "Contract_Month-to-month",
+    "importance": 0.37925526
+   },
+   {
+    "feature": "InternetService_Fiber optic",
+    "importance": 0.11660364
+   },
+   {
+    "feature": "OnlineSecurity_No",
+    "importance": 0.09356059
+   },
+   {
+    "feature": "TechSupport_No",
+    "importance": 0.039387755
+   },
+   {
+    "feature": "InternetService_DSL",
+    "importance": 0.033641305
+   },
+   {
+    "feature": "PaymentMethod_Electronic check",
+    "importance": 0.027072797
+   },
+   {
+    "feature": "Contract_Two year",
+    "importance": 0.024016934
+   },
+   {
+    "feature": "StreamingMovies_Yes",
+    "importance": 0.02219329
+   },
+   {
+    "feature": "InternetService_No",
+    "importance": 0.019964721
+   },
+   {
+    "feature": "Contract_One year",
+    "importance": 0.018604033
+   }
+  ]
+ }
+}

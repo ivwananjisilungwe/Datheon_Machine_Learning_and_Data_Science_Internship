@@ -1,0 +1,141 @@
+{
+ "note": "precomputed by the trained Python pipelines",
+ "examples": [
+  {
+   "features": {
+    "longitude": -119.01,
+    "latitude": 36.06,
+    "housing_median_age": 25.0,
+    "total_rooms": 1505.0,
+    "total_bedrooms": null,
+    "population": 1392.0,
+    "households": 359.0,
+    "median_income": 1.6812,
+    "ocean_proximity": "INLAND"
+   },
+   "actual": 47700.0,
+   "ols": 34399.615971923486,
+   "ridge": 34985.49282231918,
+   "lasso": 36962.57462147274
+  },
+  {
+   "features": {
+    "longitude": -119.46,
+    "latitude": 35.14,
+    "housing_median_age": 30.0,
+    "total_rooms": 2943.0,
+    "total_bedrooms": null,
+    "population": 1565.0,
+    "households": 584.0,
+    "median_income": 2.5313,
+    "ocean_proximity": "INLAND"
+   },
+   "actual": 45800.0,
+   "ols": 137785.00351384497,
+   "ridge": 137004.74374753877,
+   "lasso": 136347.70334158334
+  },
+  {
+   "features": {
+    "longitude": -122.44,
+    "latitude": 37.8,
+    "housing_median_age": 52.0,
+    "total_rooms": 3830.0,
+    "total_bedrooms": null,
+    "population": 1310.0,
+    "households": 963.0,
+    "median_income": 3.4801,
+    "ocean_proximity": "NEAR BAY"
+   },
+   "actual": 500001.0,
+   "ols": 292444.01403858856,
+   "ridge": 290951.47332857916,
+   "lasso": 290696.91186952865
+  },
+  {
+   "features": {
+    "longitude": -118.72,
+    "latitude": 34.28,
+    "housing_median_age": 17.0,
+    "total_rooms": 3051.0,
+    "total_bedrooms": null,
+    "population": 1705.0,
+    "households": 495.0,
+    "median_income": 5.7376,
+    "ocean_proximity": "<1H OCEAN"
+   },
+   "actual": 218600.0,
+   "ols": 282289.06859727274,
+   "ridge": 281864.9439654484,
+   "lasso": 281229.87473185867
+  },
+  {
+   "features": {
+    "longitude": -121.93,
+    "latitude": 36.62,
+    "housing_median_age": 34.0,
+    "total_rooms": 2351.0,
+    "total_bedrooms": null,
+    "population": 1063.0,
+    "households": 428.0,
+    "median_income": 3.725,
+    "ocean_proximity": "NEAR OCEAN"
+   },
+   "actual": 278000.0,
+   "ols": 264385.61061864876,
+   "ridge": 263995.2840436334,
+   "lasso": 261808.94825171545
+  },
+  {
+   "features": {
+    "longitude": -117.61,
+    "latitude": 34.08,
+    "housing_median_age": 12.0,
+    "total_rooms": 4427.0,
+    "total_bedrooms": null,
+    "population": 2400.0,
+    "households": 843.0,
+    "median_income": 4.7147,
+    "ocean_proximity": "INLAND"
+   },
+   "actual": 158700.0,
+   "ols": 185843.42594652384,
+   "ridge": 184505.02738651214,
+   "lasso": 184062.56952110527
+  },
+  {
+   "features": {
+    "longitude": -118.02,
+    "latitude": 33.89,
+    "housing_median_age": 36.0,
+    "total_rooms": 1375.0,
+    "total_bedrooms": null,
+    "population": 670.0,
+    "households": 221.0,
+    "median_income": 5.0839,
+    "ocean_proximity": "<1H OCEAN"
+   },
+   "actual": 198200.0,
+   "ols": 277771.4370986926,
+   "ridge": 278213.79130994587,
+   "lasso": 277873.91139257053
+  },
+  {
+   "features": {
+    "longitude": -118.08,
+    "latitude": 33.92,
+    "housing_median_age": 38.0,
+    "total_rooms": 1335.0,
+    "total_bedrooms": null,
+    "population": 1011.0,
+    "households": 269.0,
+    "median_income": 3.6908,
+    "ocean_proximity": "<1H OCEAN"
+   },
+   "actual": 157500.0,
+   "ols": 208028.66537004313,
+   "ridge": 208497.73695415785,
+   "lasso": 208598.91811490242
+  }
+ ]
+}

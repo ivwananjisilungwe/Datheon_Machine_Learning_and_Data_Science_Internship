@@ -9,7 +9,7 @@ Last updated: 2026-12-15
 | DATHEON-MLDS-00 | Repository and Engineering Foundation | **Complete** (R02) |
 | DATHEON-MLDS-01 | Multi-Class Classification | **Complete (verified)** |
 | DATHEON-MLDS-02 | Housing Price Prediction | **Complete (verified)** |
-| DATHEON-MLDS-03 | Customer Churn Prediction | Not Started |
+| DATHEON-MLDS-03 | Customer Churn Prediction | **Complete (verified)** |
 | DATHEON-MLDS-04 | NLP Sentiment Classification | **Complete (verified)** |
 | DATHEON-MLDS-05 | Final Verification and Submission Preparation | Not Started |
 
@@ -19,7 +19,7 @@ Last updated: 2026-12-15
 |---|---|---|---|
 | 01 | Multi-Class Classification | **Implemented and verified** | Notebook + reports + 11 figures (`task-01-classification/results/`) |
 | 02 | Housing Price Prediction | **Implemented and verified** | Notebook + reports + 12 figures (`task-02-regression/results/`) |
-| 03 | Customer Churn Prediction | Not Started | Notebook with metrics + feature importance |
+| 03 | Customer Churn Prediction | **Implemented and verified** | Notebook + reports + 6 figures (`task-03-customer-churn/results/`) |
 | 04 | NLP Sentiment Classification | **Implemented and verified** | Notebook + reports + 3 figures (`task-04-sentiment-analysis/results/`) |
 
 ## Foundation completion (DATHEON-MLDS-00 / R02)
@@ -112,8 +112,19 @@ zero errors, 3 inline figures, ~2 minutes CPU).
   ROC-AUC 0.9247.
 - Tests: 31 passed. Ruff: clean.
 
-## Task 03 status
+## Task 03 completion (DATHEON-MLDS-03)
 
-Module and tests complete; notebook execution is blocked on XGBoost being
-unavailable (download repeatedly fails on this connection). Anaconda base was
-not modified. See task-03-customer-churn/README.md for the exact blocker.
+Verified on 2026-12-15 by executing the notebook end to end with XGBoost 3.4.1
+(21/21 code cells, zero errors, 6 inline figures, ~1m44s CPU).
+
+- Dataset: Telco Customer Churn, 7,043 x 21, churn rate 26.5%, 11 blanks in
+  TotalCharges coerced to NaN and median-imputed from training data.
+- Split: stratified 80/20 (seed 42) -> 5,634 train / 1,409 test.
+- Selected by 5-fold training-only CV ROC-AUC: Random Forest max_depth=10,
+  min_samples_leaf=4; XGBoost learning_rate=0.05, max_depth=3.
+- Held-out test: XGBoost ROC-AUC 0.8426 / PR-AUC 0.6633 / acc 0.8013 /
+  P 0.6577 / R 0.5241 / F1 0.5833; Random Forest ROC-AUC 0.8417 / PR-AUC 0.6551 /
+  acc 0.7537 / P 0.5244 / R 0.7754 / F1 0.6257. Both meet the 0.80 target.
+- CV ROC-AUC: Random Forest 0.8457 +/- 0.0093; XGBoost 0.8445 +/- 0.0116.
+- XGBoost installed into an isolated directory; Anaconda base unchanged.
+- Tests: 36 passed. Ruff: clean.

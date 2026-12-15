@@ -1,0 +1,7 @@
+params,mean_test_score,std_test_score
+"{'model__learning_rate': 0.05, 'model__max_depth': 3}",0.8445062417175049,0.011575672839493824
+"{'model__learning_rate': 0.05, 'model__max_depth': 4}",0.8417375460997156,0.00991333185480774
+"{'model__learning_rate': 0.1, 'model__max_depth': 3}",0.8377794318591448,0.0102869373964082
+"{'model__learning_rate': 0.1, 'model__max_depth': 4}",0.8330601305318609,0.009831275005704642
+"{'model__learning_rate': 0.05, 'model__max_depth': 6}",0.8320667053612105,0.007280421078812549
+"{'model__learning_rate': 0.1, 'model__max_depth': 6}",0.8212841310698256,0.008240534349984131

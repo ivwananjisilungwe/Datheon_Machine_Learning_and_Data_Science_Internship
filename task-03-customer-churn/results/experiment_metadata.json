@@ -1,0 +1,104 @@
+{
+  "task": "DATHEON-MLDS-03",
+  "dataset": {
+    "name": "Telco Customer Churn",
+    "rows": 7043,
+    "churn_rate": 0.2653698707936959,
+    "total_charges_coerced_nan": 11
+  },
+  "split": {
+    "test_size": 0.2,
+    "random_state": 42,
+    "stratified": true,
+    "train_rows": 5634,
+    "test_rows": 1409
+  },
+  "selection": {
+    "scoring": "roc_auc",
+    "cv_folds": 5,
+    "random_forest": {
+      "max_depth": 10,
+      "min_samples_leaf": 4
+    },
+    "xgboost": {
+      "learning_rate": 0.05,
+      "max_depth": 3
+    }
+  },
+  "test_metrics": {
+    "Random Forest": {
+      "n_test": 1409,
+      "accuracy": 0.7537260468417317,
+      "precision": 0.5244122965641953,
+      "recall": 0.7754010695187166,
+      "f1": 0.6256742179072277,
+      "roc_auc": 0.8417176883928802,
+      "pr_auc": 0.6550595282296063,
+      "confusion_matrix": [
+        [
+          772,
+          263
+        ],
+        [
+          84,
+          290
+        ]
+      ]
+    },
+    "XGBoost": {
+      "n_test": 1409,
+      "accuracy": 0.801277501774308,
+      "precision": 0.6577181208053692,
+      "recall": 0.5240641711229946,
+      "f1": 0.5833333333333334,
+      "roc_auc": 0.8425624531762639,
+      "pr_auc": 0.6632548186736243,
+      "confusion_matrix": [
+        [
+          933,
+          102
+        ],
+        [
+          178,
+          196
+        ]
+      ]
+    }
+  },
+  "cross_validation": {
+    "Random Forest": {
+      "cv_roc_auc_mean": 0.8457301041695178,
+      "cv_roc_auc_std": 0.009290591227192896,
+      "cv_f1_mean": 0.6328618833829032,
+      "cv_f1_std": 0.018310866321573437,
+      "cv_accuracy_mean": 0.7619830386398131,
+      "cv_accuracy_std": 0.011960183609978112
+    },
+    "XGBoost": {
+      "cv_roc_auc_mean": 0.8445062417175049,
+      "cv_roc_auc_std": 0.011575672839493824,
+      "cv_f1_mean": 0.5844199506806909,
+      "cv_f1_std": 0.024381885372711055,
+      "cv_accuracy_mean": 0.8015645365413135,
+      "cv_accuracy_std": 0.012199313721085776
+    }
+  },
+  "target_met": {
+    "Random Forest": true,
+    "XGBoost": true
+  },
+  "environment": {
+    "python": "3.14.6",
+    "executable": "/home/ivwananji-silungwe/anaconda3/bin/python",
+    "numpy": "2.4.6",
+    "pandas": "3.0.3",
+    "scikit_learn": "1.9.0",
+    "matplotlib": "3.11.0",
+    "random_state": 42,
+    "test_size": 0.2,
+    "cv_folds": 5,
+    "n_jobs": 2,
+    "xgboost": "3.4.1",
+    "imbalanced_learn": "0.14.2"
+  }
+}
