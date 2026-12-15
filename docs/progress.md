@@ -10,7 +10,7 @@ Last updated: 2026-12-15
 | DATHEON-MLDS-01 | Multi-Class Classification | **Complete (verified)** |
 | DATHEON-MLDS-02 | Housing Price Prediction | **Complete (verified)** |
 | DATHEON-MLDS-03 | Customer Churn Prediction | Not Started |
-| DATHEON-MLDS-04 | NLP Sentiment Classification | Not Started |
+| DATHEON-MLDS-04 | NLP Sentiment Classification | **Complete (verified)** |
 | DATHEON-MLDS-05 | Final Verification and Submission Preparation | Not Started |
 
 ## Task status
@@ -20,7 +20,7 @@ Last updated: 2026-12-15
 | 01 | Multi-Class Classification | **Implemented and verified** | Notebook + reports + 11 figures (`task-01-classification/results/`) |
 | 02 | Housing Price Prediction | **Implemented and verified** | Notebook + reports + 12 figures (`task-02-regression/results/`) |
 | 03 | Customer Churn Prediction | Not Started | Notebook with metrics + feature importance |
-| 04 | NLP Sentiment Classification | Not Started | Notebook with NLP benchmarks + predict_sentiment() |
+| 04 | NLP Sentiment Classification | **Implemented and verified** | Notebook + reports + 3 figures (`task-04-sentiment-analysis/results/`) |
 
 ## Foundation completion (DATHEON-MLDS-00 / R02)
 
@@ -95,3 +95,25 @@ environment (34 code cells, zero errors, 12 inline figures, ~4 minutes CPU).
 - Tests: 59 passed. Ruff: clean.
 
 Task 1 remains unchanged and verified (see the section above).
+
+## Task 04 completion (DATHEON-MLDS-04)
+
+Verified on 2026-12-15 by executing the notebook end to end (16/16 code cells,
+zero errors, 3 inline figures, ~2 minutes CPU).
+
+- Corpus: NLTK movie_reviews, 2,000 balanced documents (the official 10-row
+  starter file is kept but explicitly insufficient). Split 1,600 / 400 stratified.
+- Representation: TF-IDF max_features=5000, unigrams + bigrams, fitted on
+  training text only inside the pipeline; preprocessing inside the pipeline too
+  (HTML/punctuation cleanup, negation-preserving stop-word removal, lemmatisation).
+- Selected by 5-fold CV ROC-AUC: MultinomialNB alpha=1.0; LogisticRegression C=10.0.
+- Held-out test: LogisticRegression acc 0.8725 / P 0.8565 / R 0.8950 / F1 0.8753 /
+  ROC-AUC 0.9518; MultinomialNB acc 0.8400 / P 0.8505 / R 0.8250 / F1 0.8376 /
+  ROC-AUC 0.9247.
+- Tests: 31 passed. Ruff: clean.
+
+## Task 03 status
+
+Module and tests complete; notebook execution is blocked on XGBoost being
+unavailable (download repeatedly fails on this connection). Anaconda base was
+not modified. See task-03-customer-churn/README.md for the exact blocker.

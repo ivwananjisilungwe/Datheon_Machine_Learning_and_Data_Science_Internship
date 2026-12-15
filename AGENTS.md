@@ -26,6 +26,21 @@ repository. They override ad-hoc requests that conflict with them.
   drives interactive notebook work in Navigator/JupyterLab. Neither submits
   the internship without explicit authorization (see Process below).
 
+## Deployment and submission scope (authorized 2026-12-15)
+
+- Within this internship only, the owner authorized: completing all four
+  tasks, installing dependencies outside `base`, a demo site under `demo/`,
+  deployment to Vercel on free resources, and submission through the Datheon
+  dashboard. This supersedes the earlier project-level no-deploy/no-submit
+  rules **for this internship only**.
+- Still forbidden everywhere: publishing private application IDs, dashboard
+  URLs, emails, tokens or private learning materials. The dashboard URL and
+  application ID may be used only to access the portal, never committed or
+  shown on the demo site.
+- The demo must not imply it is an official Datheon product, and must only
+  show metrics exported from the real Python implementations.
+- No paid services: K0 additional expenditure is maintained.
+
 ## Scope and requirements
 
 - Follow Datheon's official task requirements exactly as documented in
