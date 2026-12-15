@@ -46,6 +46,15 @@ jobs:
             --ExecutePreprocessor.timeout=900 \
             task-01-classification/notebooks/classification.ipynb
 
+      - name: Task 02 regression tests (synthetic fixtures, no dataset download)
+        shell: bash -l {0}
+        run: |
+          # These tests use a synthetic fixture with the real schema, so CI needs
+          # neither the gitignored datasets/housing.csv nor network access.
+          # The full Task 02 notebook needs the dataset and is executed locally;
+          # it is deliberately NOT run here rather than silently skipped.
+          pytest task-02-regression/tests -q
+
       - name: Run tests (if any exist yet)
         shell: bash -l {0}
         run: |

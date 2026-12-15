@@ -41,7 +41,7 @@ Target completion: **10 January 2027**.
 | Task | Project | Status |
 |---|---|---|
 | 01 | Multi-Class Classification | **Implemented and verified** |
-| 02 | Housing Price Prediction | Not Started |
+| 02 | Housing Price Prediction | **Implemented and verified** |
 | 03 | Customer Churn Prediction | Not Started |
 | 04 | NLP Sentiment Classification | Not Started |
 
@@ -50,9 +50,13 @@ Target completion: **10 January 2027**.
    Tree vs baseline, classification reports, confusion matrices and decision
    boundaries. Held-out accuracy 0.933 (LogReg) / 0.967 (tree) against a 0.333
    baseline; see [task-01-classification/README.md](task-01-classification/README.md).
-2. **Real Estate Housing Price Prediction (Ridge & Lasso Regression)** —
-   California Housing, interaction features, multicollinearity analysis,
-   OLS vs Ridge vs Lasso tuned with GridSearchCV.
+2. **Real Estate Housing Price Prediction (Ridge & Lasso Regression) —
+   implemented.** California Housing (20,640 rows, 207 missing values, a
+   categorical ocean-proximity feature and a USD target), interaction features,
+   multicollinearity analysis (VIF up to 36), OLS vs Ridge vs Lasso tuned with
+   GridSearchCV. Held-out RMSE ≈ 68,845 (OLS) / 68,898 (Ridge) / 68,943 (Lasso)
+   against a 114,486 baseline; R² ≈ 0.638. See
+   [task-02-regression/README.md](task-02-regression/README.md).
 3. **Predictive Customer Churn Classifier (Random Forest & XGBoost)** —
    Telco churn, OneHotEncoder, SMOTE/class weighting, cross-validation,
    ROC-AUC and feature-importance analysis.
@@ -80,6 +84,7 @@ Target completion: **10 January 2027**.
 ├── datasets/
 │   └── README.md              # dataset sources & attribution (data not committed)
 ├── task-01-classification/    # notebooks/, src/, tests/, results/
+├── task-02-regression/        # notebooks/, src/, tests/, results/
 ├── task-02-regression/        # notebooks/, src/, tests/, results/
 ├── task-03-customer-churn/    # notebooks/, src/, tests/, results/
 ├── task-04-sentiment-analysis/# notebooks/, src/, tests/, results/

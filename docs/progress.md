@@ -8,7 +8,7 @@ Last updated: 2026-12-15
 |---|---|---|
 | DATHEON-MLDS-00 | Repository and Engineering Foundation | **Complete** (R02) |
 | DATHEON-MLDS-01 | Multi-Class Classification | **Complete (verified)** |
-| DATHEON-MLDS-02 | Housing Price Prediction | Not Started |
+| DATHEON-MLDS-02 | Housing Price Prediction | **Complete (verified)** |
 | DATHEON-MLDS-03 | Customer Churn Prediction | Not Started |
 | DATHEON-MLDS-04 | NLP Sentiment Classification | Not Started |
 | DATHEON-MLDS-05 | Final Verification and Submission Preparation | Not Started |
@@ -18,7 +18,7 @@ Last updated: 2026-12-15
 | Task | Project | Status | Deliverable |
 |---|---|---|---|
 | 01 | Multi-Class Classification | **Implemented and verified** | Notebook + reports + 11 figures (`task-01-classification/results/`) |
-| 02 | Housing Price Prediction | Not Started | Notebook comparing OLS / Ridge / Lasso |
+| 02 | Housing Price Prediction | **Implemented and verified** | Notebook + reports + 12 figures (`task-02-regression/results/`) |
 | 03 | Customer Churn Prediction | Not Started | Notebook with metrics + feature importance |
 | 04 | NLP Sentiment Classification | Not Started | Notebook with NLP benchmarks + predict_sentiment() |
 
@@ -70,3 +70,28 @@ base environment:
 
 Honest caveat recorded in the task README: the two models swap places between
 test and CV ranking, and at n=30 that difference is not evidence of superiority.
+
+## Task 02 completion (DATHEON-MLDS-02)
+
+Verified on 2026-12-15 by executing the notebook end to end on the Anaconda base
+environment (34 code cells, zero errors, 12 inline figures, ~4 minutes CPU).
+
+- Dataset: Datheon-supplied California Housing file, **20,640 x 10**,
+  SHA-256 `8a3727f4...022a685e`. 207 missing values in `total_bedrooms`,
+  0 duplicate rows, target capped at 500,001 USD for 4.7% of rows.
+- Split: random 80/20 (no stratification - continuous target) -> **16,512 train /
+  4,128 test**, seed 42.
+- Feature engineering: 5 row-wise features; measured CV RMSE improvement
+  68,604 -> 67,675 USD (OLS).
+- Multicollinearity: max |r| = 0.980 (`total_bedrooms` vs `households`),
+  max VIF = 36.3, condition number 14.2.
+- Selection: 5-fold training-only CV, `neg_root_mean_squared_error`.
+  Ridge alpha = 10.0, Lasso alpha = 0.001 (Lasso fitted on a standardised target
+  to fix a genuine convergence problem at the raw USD scale).
+- Held-out test: Dummy 114,486 RMSE / R2 -0.0002; OLS 68,845 / 0.6383;
+  Ridge 68,898 / 0.6378; Lasso 68,943 / 0.6373. Spread between the three linear
+  models is under 0.15% of RMSE and the CV/test ranking disagrees, so no model is
+  declared best.
+- Tests: 59 passed. Ruff: clean.
+
+Task 1 remains unchanged and verified (see the section above).
