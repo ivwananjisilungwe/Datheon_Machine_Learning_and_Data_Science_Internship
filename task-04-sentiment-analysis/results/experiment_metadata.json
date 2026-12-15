@@ -1,0 +1,66 @@
+{
+  "task": "DATHEON-MLDS-04",
+  "corpus": {
+    "source": "NLTK movie_reviews (Pang & Lee 2004), 2,000 documents",
+    "documents": 2000,
+    "classes": [
+      "negative",
+      "positive"
+    ]
+  },
+  "split": {
+    "test_size": 0.2,
+    "random_state": 42,
+    "stratified": true,
+    "train_rows": 1600,
+    "test_rows": 400
+  },
+  "vectorizer": {
+    "max_features": 5000,
+    "ngram_range": [
+      1,
+      2
+    ],
+    "sublinear_tf": true
+  },
+  "selection": {
+    "multinomial_nb": {
+      "alpha": 1.0
+    },
+    "logistic_regression": {
+      "C": 10.0
+    },
+    "scoring": "roc_auc"
+  },
+  "test_metrics": {
+    "MultinomialNB": {
+      "n_test": 400,
+      "accuracy": 0.84,
+      "precision": 0.8505154639175257,
+      "recall": 0.825,
+      "f1": 0.8375634517766497,
+      "roc_auc": 0.924725
+    },
+    "LogisticRegression": {
+      "n_test": 400,
+      "accuracy": 0.8725,
+      "precision": 0.8564593301435407,
+      "recall": 0.895,
+      "f1": 0.8753056234718827,
+      "roc_auc": 0.9518000000000001
+    }
+  },
+  "environment": {
+    "python": "3.14.6",
+    "executable": "/home/ivwananji-silungwe/anaconda3/bin/python",
+    "numpy": "2.4.6",
+    "pandas": "3.0.3",
+    "scikit_learn": "1.9.0",
+    "random_state": 42,
+    "test_size": 0.2,
+    "cv_folds": 5,
+    "max_features": 5000,
+    "nltk_corpora_ready": false,
+    "nltk": "3.10.0"
+  }
+}
